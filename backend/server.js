@@ -20,7 +20,10 @@ if (!fs.existsSync(uploadsDir)) {
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: 'https://used-car-store-frontend.onrender.com',
+  credentials: true,
+}));
 app.use(express.json());
 
 // Serve uploaded images
